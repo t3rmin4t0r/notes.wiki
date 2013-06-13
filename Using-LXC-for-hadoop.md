@@ -4,7 +4,7 @@ LXC is a convenient way to install & run packages without ruining your desktop i
 
 To create a new container `sudo lxc-create -n hadoop1 -t ubuntu`.
 
-To boot into it, `sudo lxc-start -n hadoop1 -d` and to view the console use `sudo lxc-console -n hadoop1` 
+To boot into it, `sudo lxc-start -n hadoop1 -d` and to view the console use `sudo lxc-console -n hadoop1` (Ctrl+A q to exit).
 
 The default login should be `ubuntu`:`ubuntu` & most likely it is already running an ssh daemon.
 
