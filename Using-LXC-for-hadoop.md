@@ -12,5 +12,7 @@ You can install anything you want inside the linux container. But it will be hid
 
 Then you can `lxc-clone` to create a copy, though you do have to edit the `/etc/hostname` and `/etc/hosts` files before booting it up.
 
+To communicate reliably between those nodes, you have to set up [https://github.com/t3rmin4t0r/notes/wiki/LXC-DNS-setup](DNS for LXC), when each node becomes named `<nodename>.lxc` and can communicate with each other as the IPs change over reboots.
+
 One of the neat things about LXC over VMs is that the disk is the same for all of them, which lives in `/var/lib/lxc/<name>/rootfs` directory.
 
