@@ -14,5 +14,5 @@ Then you can `lxc-clone` to create a copy, though you do have to edit the `/etc/
 
 To communicate reliably between those nodes, you have to set up [LXC-DNS](LXC-DNS-setup), when each node becomes named `<nodename>.lxc` and can communicate with each other as the IPs change over reboots.
 
-One of the neat things about LXC over VMs is that the disk is the same for all of them, which lives in `/var/lib/lxc/<name>/rootfs` directory.
+One of the neat things about LXC over VMs is that they are not disks, just a directory (which lives in `/var/lib/lxc/<name>/rootfs`).
 
