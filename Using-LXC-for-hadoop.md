@@ -10,7 +10,7 @@ The default login should be `ubuntu`:`ubuntu` & most likely it is already runnin
 
 You can install anything you want inside the linux container. But it will be hidden away on a host only network which matches 10.0.3.xx - with your host machine always having 10.0.3.1 as its IP for lxcbr0.
 
-Then you can `lxc-clone` to create a copy, though you do have to edit the `/etc/hostname` and `/etc/hosts` files before booting it up.
+Then you can `lxc-clone` to create a copy, though you do have to edit the `/etc/hostname` and `/etc/hosts` files and reboot the container.
 
 To communicate reliably between those nodes, you have to set up [LXC-DNS](LXC-DNS-setup), when each node becomes named `<nodename>.lxc` and can communicate with each other as the IPs change over reboots.
 
