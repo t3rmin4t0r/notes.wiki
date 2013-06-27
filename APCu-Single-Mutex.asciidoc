@@ -1,0 +1,28 @@
+APCu currently uses two mutex lock blocks to distinguish between RDLOCK and LOCK, when there is no native readlock support.
+
+For apc_fetch(), there are 2 mutex ops 
+
+LOCK(read);  /* critical section starts */
+/* cache reading code */
+UNLOCK(read);/* critical section starts */
+
+for apc_store(), there are 4 mutex ops
+
+LOCK(read);   /* critical section #1 starts */
+LOCK(write);  /* critical section #2 starts */
+/* cache modifying code */
+UNLOCK(read); /* critical section #1 ends */
+UNLOCK(write);/* critical section #2 ends */
+
+As is clear, the intersection between the two critical section is where the insertion/cache modification code resides.
+
+The critical section #1 contains exactly that code and an extra lock call, which will never be contended because it is inside a critical section already - the only way it will be contended will be if there is a LOCK(write); without a LOCK(read); before it. That doesn't make sense as the locked section can't safely exclude readers to modify data.
+
+So the two lock scenario is one contended lock and an uncontended lock always. 
+
+Without logical contention of the lock, the lock is irrelevant and can be removed with an NO-OP without any side-effects - or if you are on an Intel Haswell, the hardware lock elision will remove that particular memory barrier and make it really fast.
+
+Eventually, we are only doing LOCK(read); before performing either operation, might as well write it with a single LOCK() over-all.
+
+So we can remove that struct and make it a single lock.
+
