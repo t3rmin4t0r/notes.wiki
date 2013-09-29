@@ -4,7 +4,7 @@ This is true. I have found myself productive in a new programming language in ab
 
 But this applies to programmers, not to projects. And this was a harsh lesson in reality for me, multiple times over the last 10 years or so.
 
-Here are a bunch of hard lessons from my experience, which should probably serve as an answer to anyone who again asks me "Why not clojure or scala?".
+Here are a bunch of hard lessons from my experience, which should probably serve as an answer to anyone who again asks me "Why not clojure or scala?" [[1]](https://twitter.com/ScriptDevil/status/384351939065966592),[[2]](https://twitter.com/vijay750/status/380344856725299200) & [[3]](https://twitter.com/ananthmv/status/380343376375054337).
 
 I don't care about the tool when I'm working on something for fun. In fact, occasionally I go out of my way to use the wrong tool. But more often than not, I pick a tool which will maximize my productivity while minimizing the time I spend debugging after I write it.
 
