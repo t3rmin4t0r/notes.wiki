@@ -12,9 +12,9 @@ The critical factor is often zero to first unexpected issue. The faster I hit an
 
 But here come the exceptions.
 
-As a professional engineer, I choose my languages with slightly different criteria than my personal comfort and producitivity.
+As a professional engineer, I choose my languages with slightly different criteria than my personal comfort and immediate productivity.
 
-There are 3 things I really care about as a paid developer 
+There are some things I really care about as a paid developer & software architect.
 
 * Stability
 * Agility
