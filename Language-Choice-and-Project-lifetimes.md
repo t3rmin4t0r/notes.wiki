@@ -59,7 +59,7 @@ This is where I'm starting to like ideas like [docker.io](http://docker.io/). Al
 ### Productivity
 For most people, this is the first criteria for a language choice. But if the language fails any of the criteria above, it will eventually destroy the productivity advantages it brings. A very productive language that is hard to deploy or hard to find people with skills will eventually kill the project or worse, make it a one-man-project. 
 
-I hate one-man-projects for one reason. I like my time off. I want to disappear up a mountain with a tent or be half-way across the state on two wheels. The last time I want is for someone to call me up and cancel my leave. Or end every vacation with a crowd of people waiting to grab you and make you work 70 hour weeks fixing everything that broke while I was away.
+I hate one-man-projects for one reason. I like my time off. I want to disappear up a mountain with a tent or be half-way across the state on two wheels. The last thing I want is for someone to call me up and cancel my leave. Or end every vacation with a crowd of people waiting to grab you and make you work 70 hour weeks fixing everything that broke while you were away.
 
 I don't think I have ever picked out an unproductive language. But occasionally, you end up picking a hard way to do things because productivity is not a daily measure - a lot of it is picking the right tool that gets the job done  well.
 
