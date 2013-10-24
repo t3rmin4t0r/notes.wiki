@@ -1,6 +1,6 @@
 # Deep C Notes
 
-Notes from [http://www.slideshare.net/olvemaudal/deep-c](Deep-C)
+Notes from [Deep-C](http://www.slideshare.net/olvemaudal/deep-c)
 
 `off_t end = pos + PREFIXLEN(buf);`
 
@@ -49,5 +49,6 @@ Btw as an example of bad-code ideas inherited by Ruby programmers, here's my fav
        return 0;
     }    
 
+This is what you have to do to make real closures in C - [x86-native-closures](http://notmysock.org/blog/hacks/when-macros-arent-enough)
 
 And as for the variable shadowing problem, I dug up my old GCC bug-report (on the lack of warnings) - [gcc-bug #19099](http://www.mail-archive.com/gcc-bugs@gcc.gnu.org/msg95276.html)
