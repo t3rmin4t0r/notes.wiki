@@ -48,3 +48,6 @@ Btw as an example of bad-code ideas inherited by Ruby programmers, here's my fav
        printf("%d\n", foo(3));
        return 0;
     }    
+
+
+And as for the variable shadowing problem, I dug up my old GCC bug-report (on the lack of warnings) - [gcc-bug #19099](http://www.mail-archive.com/gcc-bugs@gcc.gnu.org/msg95276.html)
