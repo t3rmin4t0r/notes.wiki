@@ -16,4 +16,11 @@ In the ubuntu machine outside
 And this brought down my cpu temperatures to below 60 c in a few minutes.
 
 
+## memory 
+
+`/sys/fs/cgroup/memory/lxc/name_of_running_container/memory.max_usage_in_bytes`
+
+or in the container config 
+
+`lxc.cgroup.memory.limit_in_bytes = 2560M`
 
