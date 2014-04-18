@@ -4,7 +4,7 @@ This started as a note to explain how to profile something like terasort with th
 
 But I got distracted. 
 
-First up while playing with `perf top`, I ran into some code that looked brilliant. So I forked it.
+First up while playing with `perf top`, I ran into some code that looked perfect for what I wanted to do. So I forked it.
 
 https://github.com/jrudolph/perf-map-agent -> https://github.com/t3rmin4t0r/perf-map-agent
 
