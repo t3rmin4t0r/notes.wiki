@@ -30,11 +30,11 @@ https://github.com/brendangregg/FlameGraph -> https://github.com/t3rmin4t0r/Flam
 
 That was modified to handle the extra ";" left behind by the JVM in "Ljava/lang/String;.equals()Z", but otherwise is barely modified.
 
-So when we tie all of it together, we get 
+So when we tie all of it together, with a random container picked on a machine, we get 
 
-`sudo -u yarn perf record -g -a -o /tmp/tez.perf`
+`sudo -u yarn perf record -p <pid> -g -a -o /tmp/tez.perf`
 `perf script -i /tmp/tez.perf | perl stackcollapse-perf.pl | perl flamegraph.pl > flame.svg`
 
 And you end up with something like [query27-flame.svg](http://people.apache.org/~gopalv/query27-flame.svg)
 
-That tells me it's about time we vectorize the MapJoinOperator.
+That tells me that I shouldn't fix anything in Tez yet, but the wins of vectorization are clear.
