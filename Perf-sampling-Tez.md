@@ -8,7 +8,7 @@ First up while playing with `perf top`, I ran into some code that looked perfect
 
 https://github.com/jrudolph/perf-map-agent -> https://github.com/t3rmin4t0r/perf-map-agent
 
-And did nothing more than change the build & format its output. You can add that to your tez mechanisms by building it against the right JDK (*important*) and referring to it at the command line.
+This hooks into the JVM internals using JNI, to print out the method names and memory ranges for native code produced by the JIT. The [JVMTI API](http://docs.oracle.com/javase/6/docs/platform/jvmti/jvmti.html) to access that is pretty complex, but that implementation did all the work for me. I did nothing more than change the build & format its output. You can add that to your tez mechanisms by building it against the right JDK (*important*) and referring to it at the command line.
 
 For something like hive, I can do
 
