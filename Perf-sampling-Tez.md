@@ -34,7 +34,7 @@ So when we tie all of it together, with a random container picked on a machine, 
 
 `sudo -u yarn perf record -p <pid> -g -a -o /tmp/tez.perf`
 
-`perf script -i /tmp/tez.perf | perl stackcollapse-perf.pl | perl flamegraph.pl > flame.svg`
+`sudo -u yarn perf script -i /tmp/tez.perf | perl stackcollapse-perf.pl | perl flamegraph.pl > flame.svg`
 
 And you end up with something like [query27-flame.svg](http://people.apache.org/~gopalv/query27-flame.svg)
 
