@@ -12,7 +12,7 @@ This hooks into the JVM internals using JNI, to print out the method names and m
 
 For something like hive, I can do
 
-`hive> set hive.tez.java.opts=-Xmx7200m -agentpath:/mnt/nfs0/gopalv/libperfmap.so;`
+`hive> set hive.tez.java.opts=-Xmx7200m -agentpath:/opt/perf-tools/libperfmap.so;`
 
 Unfortunately, this writes out all the debug maps as `yarn` user - which is not trusted.
 
