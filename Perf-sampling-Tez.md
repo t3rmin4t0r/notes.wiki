@@ -2,7 +2,7 @@
 
 This started as a note to explain how to profile something like terasort with the [PipelinedSorter](http://people.apache.org/~gopalv/PipelinedSorter.pdf) and look for cache misses & etc.
 
-But I got distracted. 
+But I got distracted. And made a video.
 
 [![ScreenShot](http://img.youtube.com/vi/JuvLzXiNANM/0.jpg)](http://youtu.be/JuvLzXiNANM)
 
