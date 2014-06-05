@@ -22,7 +22,7 @@ But if you turn off the paranoia in the system, you can get to running `perf`.
 
 This means that I can now run "perf top" as the `yarn` user (it will occasionally SEGV) and see the JIT methods by name.
 
-![MapJoinKeyBytes::equals()](http://random.notmysock.org/MapJoinKeyBytes-perf.png)
+[![ScreenShot](http://img.youtube.com/vi/JuvLzXiNANM/0.jpg)](http://youtu.be/JuvLzXiNANM)
 
 Also ran into another great way to visualize the tree-map generate by the perf callstack samples.
 
@@ -38,4 +38,4 @@ So when we tie all of it together, with a random container picked on a machine, 
 
 And you end up with something like [query27-flame.svg](http://people.apache.org/~gopalv/query27-flame.svg)
 
-That didn't tell me of anything I need to fix in Tez - except the first screenshot directly resulted in [HIVE-6924](https://issues.apache.org/jira/browse/HIVE-6924?focusedCommentId=13974440&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-13974440)
+That didn't tell me of anything I need to fix in Tez, but a lot to be fixed in Hive.
