@@ -4,6 +4,8 @@ This started as a note to explain how to profile something like terasort with th
 
 But I got distracted. 
 
+[![ScreenShot](http://img.youtube.com/vi/JuvLzXiNANM/0.jpg)](http://youtu.be/JuvLzXiNANM)
+
 First up while playing with `perf top`, I ran into some code that looked perfect for what I wanted to do. So I forked it.
 
 https://github.com/jrudolph/perf-map-agent -> https://github.com/t3rmin4t0r/perf-map-agent
@@ -21,8 +23,6 @@ But if you turn off the paranoia in the system, you can get to running `perf`.
 `# echo -1 > /proc/sys/kernel/perf_event_paranoid`
 
 This means that I can now run "perf top" as the `yarn` user (it will occasionally SEGV) and see the JIT methods by name.
-
-[![ScreenShot](http://img.youtube.com/vi/JuvLzXiNANM/0.jpg)](http://youtu.be/JuvLzXiNANM)
 
 Also ran into another great way to visualize the tree-map generate by the perf callstack samples.
 
