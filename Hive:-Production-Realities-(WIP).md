@@ -3,9 +3,59 @@ In the last 2 years, I have heard a lot of customer requirements that are downri
 Below is a list of these ordinary requirements that are often unvoiced, because they are taken for granted.
 
 1. Handle a concurrent ETL pipeline into the same data warehouse 
-   * ETL in new partitions, while a query is running
+   * ETL in new partitions, while a query is running against old partitions
+   * Most queries run against fresh partitions within minutes of insertions
    * ETL can be de-prioritized against the rest of the workload
-   * All completed ETL is available (stats, partition visibility etc)
 
 In real production clusters, you don't load up ~1Tb of data once and query the exact same data-set. Nearly every few hours at least, you get new data to insert.
 
+Also Infra teams frown on needing 2 clusters for ETL/query.
+
+2. ETL needs to be complete once a partition is in place
+   * Metadata updates like Statistics should be automatic
+   * New partitions are visible to existing clients
+   * Adding a partition shouldn't need a full-pass for metadata collection
+
+If your query engine needs some sort of stats, you should collect them during ETL - in production, that also counts as part of the ETL workload. You cannot wave away that cost in your system from the actual insertion pipeline.
+
+3. ETL+Query is what matters
+   * If you can satisfy #1 and #2, then real life performance can be measured
+   * Most people care about the freshness of data
+
+Taking 2+ hours to load, with manual intervention & stats tuning cannot be required for a ~10s query
+
+4. Failure tolerance
+   * Automatic failure tolerance is a must for large scale systems
+   * Node failures should not affect running queries
+   * At the very least, they shouldn't affect the next query
+
+In this context, Hive's ACID impl is built for same minute delivery (#3) into a current partition, with repeatable read during retries (#4).
+
+5. Cluster growth - can you add new machines/remove old machines
+   * Machines always need maintenance (otherwise they'd have taken over - re: my nick)
+   * This is a direct counter-part of #4 
+   * If you can fail-over running queries, you can pull worker machines out
+   * Adding new machines is more of a soft requirement - otherwise you can't put them back
+
+6. Cluster growth - bigger machines or more machines?
+   * For production, you should be able to upgrade a cluster simply by adding more machines (assuming #5)
+   * If your execution engine is limited by a single node's RAM, then this obviously fails
+   * Usually new purchases are also faster machines (more RAM, more disk)
+   * So your query platform cannot assume identical machines in all query plans
+   * Does it need to fixate on the lowest-common h/w config or can it slice/dice work
+
+Your scale of testing can't depend on whether you have 20 x 384Gb vs 60 x 128Gb machines. Sure there's more network traffic, but you can't complain about running out of memory when you scale horizontally with same aggregate RAM.
+
+7. Cluster age - now you have old machines and new machines
+   * Old machines tend to have worse hardware (barring bad firmware on new)
+   * They tend to bit-rot, throw errors and lose data that was written to disk
+   * We can't have any "remove seatbelt" speedups then (disk data + checksums)
+   * Tasks need retries when errors are detected and basic failure tolerance
+
+8. Isolation between queries - so you have a bad query
+   * Need a query kill mechanism with an inbuilt cleanup
+   * Killing a query shouldn't need a cluster restart 
+   * Immediately after a bad query is killed, the cluster should return to usable state
+
+9. "Gone Viral" scenario - ~10x data on one day
+   * It has to scale using 
