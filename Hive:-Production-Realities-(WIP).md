@@ -22,7 +22,7 @@ This is by-far the most common reason to use Hive.
 
 If your query engine needs some sort of stats, you should collect them during ETL - in production, that also counts as part of the ETL workload. You cannot wave away that cost in your system from the actual insertion pipeline - 
 
-Hive does the right things there, with `hive.stats.autogather` and `hive.stats.dblcass=fs`. 
+Hive does the right things there, with `hive.stats.autogather` and `hive.stats.dbclass=fs`. 
 
 Even more relevantly, any query speedups by artificially updating statistics by hand or by changing cluster settings to run stats generation. Those are alright for demos, but in reality with an ETL firehose that doesn't work - the Hive implementation extrapolates from existing statistics, when a query spans cold and fresh data.
 
