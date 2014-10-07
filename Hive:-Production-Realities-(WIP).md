@@ -2,6 +2,8 @@ In the last 2 years, I have heard a lot of customer requirements that are downri
 
 Below is a list of these ordinary requirements that are often unvoiced, because they are taken for granted.
 
+I'm a performance engineer - but here are some things that outweigh performance when it comes to really running it in production.
+
 ### #1 Handle a concurrent ETL pipeline into the same data warehouse 
    * ETL in new partitions, while a query is running against old partitions
    * Most queries run against fresh partitions within minutes of insertions
