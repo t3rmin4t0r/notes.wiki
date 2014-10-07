@@ -9,20 +9,28 @@ Below is a list of these ordinary requirements that are often unvoiced, because 
 
 In real production clusters, you don't load up ~1Tb of data once and query the exact same data-set. Nearly every few hours at least, you get new data to insert.
 
-Also Infra teams frown on needing 2 clusters for ETL/query.
+Also Infra teams frown on needing 2 clusters for ETL/query. 
+
+This is by-far the most common reason to use Hive.
 
 ### #2 ETL needs to be complete once a partition is in place
    * Metadata updates like Statistics should be automatic
    * New partitions are visible to existing clients
    * Adding a partition shouldn't need a full-pass for metadata collection
 
-If your query engine needs some sort of stats, you should collect them during ETL - in production, that also counts as part of the ETL workload. You cannot wave away that cost in your system from the actual insertion pipeline.
+If your query engine needs some sort of stats, you should collect them during ETL - in production, that also counts as part of the ETL workload. You cannot wave away that cost in your system from the actual insertion pipeline - 
+
+Hive does the right things there, with {{hive.stats.autogather}} and {{hive.stats.dblcass=fs}}. 
+
+Even more relevantly, you can't have any query speedups by artificially updating statistics by hand or by changing cluster settings to run stats generation. Those are alright for demos, but in reality with an ETL firehose that doesn't work.
 
 ### #3 ETL+Query is what matters
    * If you can satisfy #1 and #2, then real life performance can be measured
    * Most people care about the freshness of data
 
-Taking 2+ hours to load, with manual intervention & stats tuning cannot be required for a ~10s query
+Taking 2+ hours to load, with manual intervention & stats tuning cannot be required for a ~10s query.
+
+Most SQL solutions competing with hive are out of the picture already, but there's more in Hive that really helps me not worry about watching my queries run.
 
 ### #4 Failure tolerance
    * Automatic failure tolerance is a must for large scale systems
@@ -37,6 +45,8 @@ In this context, Hive's ACID impl is built for same minute delivery (#3) into a 
    * If you can fail-over running queries, you can pull worker machines out
    * Adding new machines is more of a soft requirement - otherwise you can't put them back
 
+Hive leaves this up to the well proven YARN implementation to do this.
+
 ### #6 Cluster growth - bigger machines or more machines?
    * For production, you should be able to upgrade a cluster simply by adding more machines (assuming #5)
    * If your execution engine is limited by a single node's RAM, then this obviously fails
@@ -46,19 +56,39 @@ In this context, Hive's ACID impl is built for same minute delivery (#3) into a 
 
 Your scale of testing can't depend on whether you have 20 x 384Gb vs 60 x 128Gb machines. Sure there's more network traffic, but you can't complain about running out of memory when you scale horizontally with same aggregate RAM.
 
+Hive uses containers of fixed size which is acceptable to YARN, so they can be redistributed across a heterogenous cluster.
+
 ### #7 Cluster age - now you have old machines and new machines
    * Old machines tend to have worse hardware (barring bad firmware on new)
    * They tend to bit-rot, throw errors and lose data that was written to disk
    * We can't have any "remove seatbelt" speedups then (disk data + checksums)
    * Tasks need retries when errors are detected and basic failure tolerance
 
+Both Mapreduce and Tez have explicit checksums for the data that moves between machines. So does HDFS.
+
+Because of this Hive is relatively safe from this bit-rot, but this is a performance penalty to keep your data safe.
+
 ### #8 Isolation between queries - so you have a bad query
    * Need a query kill mechanism with an inbuilt cleanup
    * Killing a query shouldn't need a cluster restart 
    * Immediately after a bad query is killed, the cluster should return to usable state
 
-### #9 "Gone Viral" scenario - ~10x data on one day
+YARN does this for Hive, so that it is no different from the cleanup routines for any other MapReduce application.
+
+And since that feature has been robust and well-tested, there will not be any orphan tasks left behind.
+
+### #9 Rolling upgrades/Fast restarts
+   * Upgrades don't need downtime - HiveServer2 is actually a client instance
+   * Starting a new one is almost immediate - no state is stored/reloaded, so restart is not dependent on hcatalog size or cluster count
+   * The server can't fail because there are too many partitions or tables during a restart cycle
+
+This is particularly important in scenarios where a HiveServer2 needs a restart (like to load a new SSL cert) while the production workloads can't wait 10 minutes while it restarts or even fails because there is more than 64k partitions in the cluster (Mithun from Y! has a post talking about nearly ~100k partitions being added per day).
+
+### #10 "Gone Viral" scenario - ~10x data on one day
    * This is the true test of nearly everything in play here
    * Most ETL systems will handle it slower, but complete successfully
    * Adding more machines in a hurry to temporary increase capacity/throughput
-   * Query don't need tuning 
+ 
+This happens way more often than anyone predicts. 
+
+The biggest problem is the opportunity cost - at peak load is when the PMs really want to see how the experiments are doing. Not the day to find out that it went over the RAM in the cluster and that the dashboards are empty because queries are failing.
