@@ -28,7 +28,7 @@ Even more relevantly, any query speedups by artificially updating statistics by 
    * If you can satisfy #1 and #2, then real life performance can be measured
    * Most people care about the freshness of data
 
-Taking 2+ hours to load, with manual intervention & stats tuning cannot be required for a ~10s query.
+Taking 2+ hours of cluster downtime to load, with manual intervention & stats tuning cannot be required for a ~10s query.
 
 Several SQL solutions competing with hive are out of the picture already, but there's more to Hive that really helps me not lose sleep if I had a pager.
 
