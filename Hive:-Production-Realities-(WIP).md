@@ -30,7 +30,7 @@ Even more relevantly, any query speedups by artificially updating statistics by 
 
 Taking 2+ hours of cluster downtime to load, with manual intervention & stats tuning cannot be required for a ~10s query.
 
-Several SQL solutions competing with hive are out of the picture already, but there's more to Hive that really helps me not lose sleep if I had a pager.
+That can indeed be useful to demonstrate speed, but the reality ends up taking a huge bite out of those approaches.
 
 ### #4 Failure tolerance
    * Automatic failure tolerance is a must for large scale systems
@@ -38,6 +38,8 @@ Several SQL solutions competing with hive are out of the picture already, but th
    * At the very least, they shouldn't affect the next query
 
 In this context, Hive's ACID impl is built for same minute delivery (#3) into a current partition, with repeatable read during retries (#4).
+
+Several SQL solutions competing with hive are out of the picture already, but there's more to Hive that really helps me not lose sleep if I had a pager.
 
 ### #5 Cluster growth - can you add new machines/remove old machines
    * Machines always need maintenance (otherwise they'd have taken over - re: my nick)
