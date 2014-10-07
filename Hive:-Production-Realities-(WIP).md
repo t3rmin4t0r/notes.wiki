@@ -47,6 +47,8 @@ In this context, Hive's ACID impl is built for same minute delivery (#3) into a 
 
 Hive leaves this up to the well proven YARN implementation to do this.
 
+In this context, blacklisting broken machines is the least the system should do - but old/new machine swaps imply that they are functional, but in need of decommission. 
+
 ### #6 Cluster growth - bigger machines or more machines?
    * For production, you should be able to upgrade a cluster simply by adding more machines (assuming #5)
    * If your execution engine is limited by a single node's RAM, then this obviously fails
