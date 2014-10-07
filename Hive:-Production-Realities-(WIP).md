@@ -30,7 +30,7 @@ Even more relevantly, any query speedups by artificially updating statistics by 
 
 Taking 2+ hours to load, with manual intervention & stats tuning cannot be required for a ~10s query.
 
-Most SQL solutions competing with hive are out of the picture already, but there's more in Hive that really helps me not worry about watching my queries run.
+Several SQL solutions competing with hive are out of the picture already, but there's more to Hive that really helps me not lose sleep if I had a pager.
 
 ### #4 Failure tolerance
    * Automatic failure tolerance is a must for large scale systems
