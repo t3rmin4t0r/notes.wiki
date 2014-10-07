@@ -13,7 +13,7 @@ In real production clusters, you don't load up ~1Tb of data once and query the e
 
 Also Infra teams frown on needing 2 clusters for ETL/query. 
 
-This is by-far the most common reason to use Hive.
+This is by-far the most common reason to use Hive - ETL+JDBC/ODBC in one go.
 
 ### #2 ETL needs to be complete once a partition is in place
    * Metadata updates like Statistics should be automatic
