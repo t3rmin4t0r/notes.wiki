@@ -54,7 +54,7 @@ Hive leaves this up to the well proven YARN implementation to do this.
 In this context, blacklisting broken machines is the least the system should do - but old/new machine swaps imply that they are functional, but in need of decommission. 
 
 ### #6 Cluster growth - bigger machines or more machines?
-   * For production, you should be able to upgrade a cluster simply by adding more machines (assuming #5)
+   * For production, you should be able to upgrade a cluster simply by adding more machines (assuming #5, then see #10)
    * If your execution engine is limited by a single node's RAM, then this obviously fails
    * Usually new purchases are also faster machines (more RAM, more disk)
    * So your query platform cannot assume identical machines in all query plans
