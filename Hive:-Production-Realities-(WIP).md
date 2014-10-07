@@ -84,7 +84,9 @@ And since that feature has been robust and well-tested, there will not be any or
    * Starting a new one is almost immediate - no state is stored/reloaded, so restart is not dependent on hcatalog size or cluster count
    * The server can't fail because there are too many partitions or tables during a restart cycle
 
-This is particularly important in scenarios where a HiveServer2 needs a restart (like to load a new SSL cert) while the production workloads can't wait 10 minutes while it restarts or even fails because there is more than 64k partitions in the cluster (Mithun from Y! has a post talking about nearly ~100k partitions being added per day).
+This is particularly important in scenarios where a HiveServer2 needs a restart (like to load a new SSL cert).
+
+The production workloads can't wait 10 minutes while it restarts or even fails because there are too many partitions in the cluster (Mithun from Y! has a post talking about nearly ~100k partitions being added per day).
 
 ### #10 "Gone Viral" scenario - ~10x data on one day
    * This is the true test of nearly everything in play here
