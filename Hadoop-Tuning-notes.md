@@ -17,7 +17,9 @@ GRO/LRO - https://access.redhat.com/solutions/20278
 ## Known problem kernel features 
 
 echo never > /sys/kernel/mm/transparent_hugepage/enabled
+
 echo never > /sys/kernel/mm/transparent_hugepage/defrag
+
 echo performance | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 
 Centos 7 with auto cgroup turned on.
