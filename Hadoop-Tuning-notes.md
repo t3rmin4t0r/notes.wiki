@@ -44,6 +44,7 @@ here's pretty much everything that Rajesh & I have collected over 3 years.
 
 (fix ethX params)
 
+```
 sysctl -w "net.core.somaxconn=16384"
 sysctl -w "net.core.netdev_max_backlog=20000" <— backlog before dropping packets
 
@@ -63,5 +64,6 @@ sysctl -w "net.ipv4.conf.lo.forwarding=0"
 sysctl -w "vm.dirty_background_ratio=80"
 sysctl -w "vm.dirty_ratio=80"
 sysctl -w "vm.swappiness=0"
+```
 
 Now these aren't really performance options, those are a different discussion (DSack, jumbo frames, slow_start_after_idle), so email me if you've bought some fancy hardware :)
