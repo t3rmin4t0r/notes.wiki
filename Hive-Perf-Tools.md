@@ -74,7 +74,7 @@ On linux, assuming you've installed Kenai's hsdis .so files, you can run your mi
 
 java –jar target/benchmarks.jar –prof perfasm
 
-You might get something like
+You might get something like this (in this case, it shows the independent byte reads wasting 64 bit registers & going data-dependent on the rdx during the addition).
 
 		                  ││                                                ; - org.notmysock.benchmark.generated.DoubleBench_testIntLongVersion_jmhTest::testIntLongVersion_avgt_jmhStub@1)
 		  4.54%    4.53%  ││  0x00007fd3ad47daa8: movzbq 0x17(%r12,%r10,8),%r11
