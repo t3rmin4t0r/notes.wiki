@@ -38,7 +38,11 @@ CACHE_ALLOC_DOUBLE= 699.47GB
 
 https://www.researchgate.net/publication/6715625_Fast_and_Efficient_Compression_of_Floating-Point_Data
 
-## FPC impl by Facebok Intern
+## FPC paper 
+
+http://ieeexplore.ieee.org/document/4148768/
+
+## FPC impl by Facebok Intern (for ORC)
 
 https://issues.apache.org/jira/browse/ORC-15
 
