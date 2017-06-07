@@ -33,6 +33,11 @@ CACHE_ALLOC_DECIMAL=243.38GB
 DATA_MISS_DOUBLE=244.47GB 
 CACHE_ALLOC_DOUBLE= 699.47GB
 ```
+
+## Fast and Efficient Compression of Floating-Point Data (paper)
+
+https://www.researchgate.net/publication/6715625_Fast_and_Efficient_Compression_of_Floating-Point_Data
+
 ## FPC impl by Facebok Intern
 
 https://issues.apache.org/jira/browse/ORC-15
