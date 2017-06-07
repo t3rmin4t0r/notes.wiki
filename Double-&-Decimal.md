@@ -33,3 +33,6 @@ CACHE_ALLOC_DECIMAL=243.38GB
 DATA_MISS_DOUBLE=244.47GB 
 CACHE_ALLOC_DOUBLE= 699.47GB
 ```
+## FPC impl by Facebok Intern
+
+https://issues.apache.org/jira/browse/ORC-15
