@@ -36,3 +36,7 @@ CACHE_ALLOC_DOUBLE= 699.47GB
 ## FPC impl by Facebok Intern
 
 https://issues.apache.org/jira/browse/ORC-15
+
+## Akumuli compressor for doubles
+
+https://github.com/akumuli/Akumuli/blob/master/libakumuli/storage_engine/compression.cpp#L278
