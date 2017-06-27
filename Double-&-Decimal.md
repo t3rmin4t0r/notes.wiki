@@ -47,6 +47,7 @@ When checking data sizes
 227.9 G  /apps/hive/warehouse/testing.db/store_sales_double
 141.4 G  /apps/hive/warehouse/testing.db/store_sales_fixedcent
 161.0 G  /apps/hive/warehouse/testing.db/store_sales_smalldec
+201.5 G  /apps/hive/warehouse/testing.db/store_sales_double_compression
 ```
 
 In LLAP cache usage for a full scan.
