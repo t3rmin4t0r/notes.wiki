@@ -31,6 +31,13 @@ cast(ss_coupon_amt as decimal(7,2)) as ss_coupon_amt,
 cast(ss_wholesale_cost as decimal(7,2)) as ss_wholesale_cost
 from tpcds_bin_partitioned_orc_10000.store_sales;
 
+set hive.exec.orc.compression.strategy=COMPRESSION;
+create table store_sales_double_compression stored as orc as 
+select ss_list_price,
+ss_quantity,
+ss_coupon_amt,
+ss_wholesale_cost
+from  tpcds_bin_partitioned_orc_10000.store_sales;
 ```
 
 When checking data sizes
