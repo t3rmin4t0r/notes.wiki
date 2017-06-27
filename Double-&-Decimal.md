@@ -16,6 +16,21 @@ ss_quantity,
 ss_coupon_amt,
 ss_wholesale_cost
 from  tpcds_bin_partitioned_orc_10000.store_sales; 
+
+create table store_sales_fixedcent stored as orc as 
+select cast(ss_list_price*100 as bigint),
+ss_quantity,
+cast(ss_coupon_amt*100 as bigint),
+cast(ss_wholesale_cost*100 as bigint)
+from  tpcds_bin_partitioned_orc_10000.store_sales; 
+
+create table store_sales_smalldec stored as orc as 
+select cast(ss_list_price as decimal(7,2)) as ss_list_price, 
+ss_quantity, 
+cast(ss_coupon_amt as decimal(7,2)) as ss_coupon_amt,
+cast(ss_wholesale_cost as decimal(7,2)) as ss_wholesale_cost
+from tpcds_bin_partitioned_orc_10000.store_sales;
+
 ```
 
 When checking data sizes
