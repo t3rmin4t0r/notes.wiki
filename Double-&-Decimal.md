@@ -36,8 +36,10 @@ from tpcds_bin_partitioned_orc_10000.store_sales;
 When checking data sizes
 
 ```
-161.0 G  hdfs://nn/apps/hive/warehouse/testing.db/store_sales_decimal
-227.9 G  hdfs://nn/apps/hive/warehouse/testing.db/store_sales_double
+161.0 G  /apps/hive/warehouse/testing.db/store_sales_decimal
+227.9 G  /apps/hive/warehouse/testing.db/store_sales_double
+141.4 G  /apps/hive/warehouse/testing.db/store_sales_fixedcent
+161.0 G  /apps/hive/warehouse/testing.db/store_sales_smalldec
 ```
 
 In LLAP cache usage for a full scan.
